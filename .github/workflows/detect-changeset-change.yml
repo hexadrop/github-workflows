@@ -38,9 +38,9 @@ jobs:
           fi
 
           echo "Changed changeset files between $BEFORE and $AFTER:"
-          git diff --name-status --diff-filter=AM "$BEFORE" "$AFTER" -- .changeset ':(exclude).changeset/README.md' || true
+          git diff --name-status --diff-filter=AM "$BEFORE" "$AFTER" -- '.changeset/*.md' ':(exclude).changeset/README.md' || true
 
-          if git diff --quiet --diff-filter=AM "$BEFORE" "$AFTER" -- .changeset ':(exclude).changeset/README.md'; then
+          if git diff --quiet --diff-filter=AM "$BEFORE" "$AFTER" -- '.changeset/*.md' ':(exclude).changeset/README.md'; then
             echo "should_publish_beta=false" >> "$GITHUB_OUTPUT"
             echo "No changeset changes detected"
           else
