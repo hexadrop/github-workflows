@@ -170,7 +170,7 @@ jobs:
 
       - name: Create or update release pull request
         if: steps.release-version.outputs.has-release == 'true'
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           github-token: ${{ inputs.use-app-token && steps.app.outputs.token || secrets.GITHUB_TOKEN }}
           version-script: ${{ inputs.version-command }}
